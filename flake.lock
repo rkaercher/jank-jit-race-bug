@@ -1,0 +1,46 @@
+{
+  "nodes": {
+    "jank-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1782768841,
+        "narHash": "sha256-lbPUWxPsIiG4h1ii637XuEjkX40sC9VISM4wTClQChg=",
+        "ref": "refs/heads/main",
+        "rev": "c434da7eabb56cef9275f29b908370629cd48055",
+        "revCount": 4897,
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/jank-lang/jank.git"
+      },
+      "original": {
+        "submodules": true,
+        "type": "git",
+        "url": "https://github.com/jank-lang/jank.git"
+      }
+    },
+    "nixpkgs": {
+      "locked": {
+        "lastModified": 1782760764,
+        "narHash": "sha256-N66fYdUuZ9hpdM7jsQ7CUWtLJduqGDyTGCaLR62CXaQ=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "7a1a64774a5fd0b0cd39ac95d0e170ace8b266a0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "root": {
+      "inputs": {
+        "jank-src": "jank-src",
+        "nixpkgs": "nixpkgs"
+      }
+    }
+  },
+  "root": "root",
+  "version": 7
+}

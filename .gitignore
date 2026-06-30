@@ -1,0 +1,12 @@
+# nix
+result
+result-*
+.direnv/
+
+# jank build/cache output
+target/
+jank.profile
+
+# editor
+*.swp
+*~

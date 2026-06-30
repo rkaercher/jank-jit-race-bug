@@ -1,0 +1,49 @@
+;; repro.jank - bzt-xa8 minimal concurrent-JIT race repro
+;;
+;; Root cause: jank lazy JIT compiles each fn on first call via a process-wide
+;; clang::Interpreter (jit::processor::eval_string -> clang::Interpreter::ParseAndExecute)
+;; that is NOT serialized process-wide - only per-fn
+;; (deferred_cpp_function::compilation_mutex, a per-instance recursive_mutex).
+;; Two threads concurrently JIT-compiling DIFFERENT fns both enter ParseAndExecute
+;; and corrupt Clang Decl graph -> SIGSEGV (139) / SIGABRT (134, glibc corrupted size
+;; / double free). A single-threaded harness does NOT crash.
+;;
+;; This harness runs TWO futures, each first-calling a DISJOINT set of non-trivial
+;; fns concurrently, so two distinct fns are JIT-compiled at the same time on two
+;; threads -> triggers the race.
+
+(ns repro)
+
+(def state (atom {:i 0 :n 0}))
+
+;; Non-trivial fn bodies: deref the atom, arithmetic, assoc, return a map.
+;; Non-trivial bodies keep each fn JIT compile window open long enough that
+;; two threads collide inside eval_string.
+(defn f0 [x] (let [s @state] (assoc s :v (+ (:i s) x) :w (* (:n s) x))))
+(defn f1 [x] (let [s @state] (assoc s :v (- (:i s) x) :t (inc x))))
+(defn f2 [x] (let [s @state] (assoc s :v (+ x x) :r (mod x 3))))
+(defn f3 [x] (let [s @state] (assoc s :v (* x x) :q (quot x 2))))
+(defn f4 [x] (let [s @state] (assoc s :v (+ (:i s) x) :m (max x 5))))
+(defn f5 [x] (let [s @state] (assoc s :v (- x (:i s)) :p (* x 2))))
+(defn f6 [x] (let [s @state] (assoc s :v (+ x 7) :k (rem x 4))))
+(defn f7 [x] (let [s @state] (assoc s :v (* x 3) :a (inc (:n s)))))
+(defn f8 [x] (let [s @state] (assoc s :v (+ x (:i s)) :b (dec x))))
+(defn f9 [x] (let [s @state] (assoc s :v (- (* x x) x) :c (+ x 1))))
+
+(defn spin [n]
+  (loop [i 0 acc 0]
+    (if (>= i n) acc (recur (inc i) (+ acc i)))))
+
+(defn -main [& _args]
+  ;; Capture the fn vars up front (no resolve at runtime).
+  (let [fns [f0 f1 f2 f3 f4 f5 f6 f7 f8 f9]
+        run-set (fn [start end label]
+                  (spin 5000)
+                  (doseq [i (range start end)]
+                    (let [f (nth fns i)]
+                      (println label "calling f" i)
+                      (f i))))
+        a (future (run-set 0 5 "A"))
+        b (future (run-set 5 10 "B"))]
+    @a @b)
+  (println "done" @state))

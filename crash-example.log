@@ -1,0 +1,32 @@
+In file included from <<< inputs >>>:1:
+input_line_24:2:1: error: expected ')'
+    2 | extern "C" jank::runtime::object_ref repro_f0_1_1(jank::runtime::object_ref const f0, jank::runtime::object_ref x) {
+      | ^
+input_line_23:3:14: note: to match this '('
+    3 | auto const v0(jank::runtime::var_ref{ reinterpret_cast<jank::runtime::var*>(0x7eaaeef48900) }->deref());
+      |              ^
+input_line_24:2:116: input_line_23:error: 3:96:expected ')' 
+error: reference to non-static member function must be called; did you mean to call it with no arguments?
+    3 | auto const v0(jank::runtime::var_ref{ rein    t2e | repxrteetr_nc a"sCt"< jjaannkk::::rruunnttiimmee::::voabrj*e>c(t0_xr7eefa areeepfr4o8_9f050_)4 9}_-1>(djearnekf:(:)r)u;n
+t      i| m              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~e
+:      :| o                                                                                                    ()b
+ject_ref const f5, jank::runtime::object_ref x) {
+      |                                                                                                                    ^
+input_line_23input_line_24::32::9650::  error: note: reference to non-static member function must be called; did you mean to call it with no arguments?to match this '('
+
+    3 | auto const v0(ja    n2k | :e:xrtuenrtni m"eC:": vjaarn_kr:e:fr{u reinterpret_cast<jank::runtime::varn*t>i(m0ex:7:eoabajeeecft4_8r9e0f0 )r e}p-r>od_efr0e_f1(_)1)(;j
+a      n| k              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~:
+:      r| u                                                                                                    ()n
+time::object_ref const f0, jank::runtime::object_ref x) {
+input_line_24      :| 2                                                 ^:
+115: error: expected ';' at end of declaration
+    2 | extern "C" jank::runtime::object_ref repro_f0_1_1(jank::runtime::object_ref const f0, jank::runtime::object_ref x) {
+      |                                                                                                                   ^
+      |                                                                                                                   ;
+input_line_24:9:10: error: expected function body after function declarator
+    9 | auto &&v6(jank::runtime::add(v5, x));
+      |          ^
+input_line_24:9:35: error: expected expression
+    9 | auto &&v6(jank::runtime::add(v5, x));
+      |                                   ^
+timeout: the monitored command dumped core
